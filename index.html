@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity & Digital Forensics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --bg:#070c18;--bg2:#0d1424;--bg3:#111827;
+      --blue:#3b82f6;--blue-l:#60a5fa;--blue-dim:rgba(59,130,246,0.1);
+      --blue-b:rgba(59,130,246,0.25);
+      --text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;
+      --border:rgba(255,255,255,0.07);
+      --r:12px;--rf:999px;
+    }
+    body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:rgba(7,12,24,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 6%;}
+    .nav-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
+    .nav-logo{font-size:15px;font-weight:600;color:#fff;}.nav-logo span{color:var(--blue);}
+    .nav-links{display:flex;gap:24px;align-items:center;}
+    .nav-links a{font-size:13px;color:var(--text2);transition:color .2s;}
+    .nav-links a:hover{color:#fff;}
+    .nav-cta{background:var(--blue);color:#fff!important;padding:7px 16px;border-radius:var(--rf);font-size:13px;}
+
+    /* HERO */
+    .hero{padding:96px 6% 72px;position:relative;overflow:hidden;text-align:center;}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.04) 1px,transparent 1px);background-size:32px 32px;}
+    .hero::after{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none;}
+    .hero-in{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-dim);border:1px solid var(--blue-b);color:var(--blue-l);font-size:11px;padding:4px 14px;border-radius:var(--rf);margin-bottom:20px;}
+    .hero h1{font-size:clamp(28px,5vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px;}
+    .hero h1 span{color:var(--blue);}
+    .hero p{font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:32px;}
+    .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:var(--rf);font-size:13px;font-weight:500;transition:all .2s;font-family:'Sora',sans-serif;cursor:pointer;border:none;}
+    .btn-p{background:var(--blue);color:#fff;}.btn-p:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,130,246,.35);}
+    .btn-o{background:transparent;color:var(--text2);border:1px solid var(--border);}.btn-o:hover{border-color:var(--blue-b);color:var(--blue-l);}
+
+    /* STATS */
+    .stats{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .stats-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+    .stat{padding:24px 20px;text-align:center;border-right:1px solid var(--border);}
+    .stat:last-child{border-right:none;}
+    .stat-v{font-size:26px;font-weight:700;color:var(--blue);letter-spacing:-.02em;display:block;}
+    .stat-l{font-size:11px;color:var(--text3);margin-top:3px;}
+
+    /* SECTIONS */
+    .sec{padding:72px 6%;}
+    .sec-dark{background:var(--bg2);}
+    .sec-in{max-width:1100px;margin:0 auto;}
+    .sec-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+    .sec h2{font-size:clamp(20px,3vw,32px);font-weight:700;letter-spacing:-.02em;margin-bottom:10px;}
+    .sec-sub{font-size:14px;color:var(--text2);max-width:520px;line-height:1.75;margin-bottom:40px;}
+
+    /* CARDS */
+    .grid{display:grid;gap:14px;}
+    .g2{grid-template-columns:repeat(2,1fr);}
+    .g3{grid-template-columns:repeat(3,1fr);}
+    .g4{grid-template-columns:repeat(4,1fr);}
+    .card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:22px;transition:all .25s;}
+    .card:hover{border-color:var(--blue-b);transform:translateY(-3px);box-shadow:0 0 40px rgba(59,130,246,.1);}
+    .card-icon{width:40px;height:40px;background:var(--blue-dim);border:1px solid var(--blue-b);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--blue);margin-bottom:14px;}
+    .card h3{font-size:14px;font-weight:600;margin-bottom:6px;}
+    .card p{font-size:12px;color:var(--text2);line-height:1.6;}
+    .card-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--blue);margin-top:12px;font-weight:500;}
+
+    /* EXERCISE TABLE */
+    .ex-table{width:100%;border-collapse:collapse;margin-top:24px;}
+    .ex-table th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+    .ex-table td{padding:14px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2);vertical-align:middle;}
+    .ex-table tr:last-child td{border-bottom:none;}
+    .ex-table tr:hover td{background:rgba(255,255,255,.02);}
+    .ex-table a{color:var(--blue-l);}
+    .ex-table a:hover{text-decoration:underline;}
+    .status-done{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:#22c55e;font-size:11px;padding:3px 10px;border-radius:var(--rf);}
+    .status-wip{background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.25);color:#eab308;font-size:11px;padding:3px 10px;border-radius:var(--rf);}
+
+    /* LAB DIAGRAM */
+    .lab-diagram{background:#060d18;border:1px solid var(--border);border-radius:var(--r);padding:24px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text2);line-height:1.8;overflow-x:auto;}
+    .lab-diagram .blue{color:var(--blue-l);}
+    .lab-diagram .green{color:#22c55e;}
+    .lab-diagram .yellow{color:#eab308;}
+
+    /* TOOLS GRID */
+    .tool-pill{display:inline-flex;align-items:center;gap:6px;background:var(--blue-dim);border:1px solid var(--blue-b);color:var(--blue-l);font-size:12px;padding:5px 12px;border-radius:var(--rf);margin:4px;}
+
+    /* TIMELINE */
+    .timeline{position:relative;padding-left:28px;}
+    .timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--blue-b);}
+    .tl-item{position:relative;margin-bottom:24px;}
+    .tl-dot{position:absolute;left:-28px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid var(--bg2);}
+    .tl-label{font-size:10px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+    .tl-item h4{font-size:14px;font-weight:600;margin-bottom:4px;}
+    .tl-item p{font-size:13px;color:var(--text2);line-height:1.6;}
+
+    /* CTA */
+    .cta-wrap{background:linear-gradient(135deg,#1e3a5f,#0d1f3c);border:1px solid var(--blue-b);border-radius:var(--r);padding:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+    .cta-wrap h3{font-size:20px;font-weight:700;margin-bottom:6px;}
+    .cta-wrap p{font-size:14px;color:var(--text2);}
+
+    /* FOOTER */
+    footer{background:#040810;border-top:1px solid var(--border);padding:32px 6%;text-align:center;}
+    .footer-copy{font-size:12px;color:var(--text3);}
+
+    /* RESPONSIVE */
+    @media(max-width:800px){
+      .nav-links{display:none;}
+      .stats-in{grid-template-columns:repeat(2,1fr);}
+      .g2,.g3,.g4{grid-template-columns:1fr;}
+      .cta-wrap{text-align:center;justify-content:center;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="nav-logo">Cyber<span>Portfolio</span></div>
+    <div class="nav-links">
+      <a href="#exercises">Exercises</a>
+      <a href="#lab">Home Lab</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+      <a href="https://github.com" class="nav-cta" target="_blank">GitHub &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="badge"><i class="ti ti-shield-check"></i> Cybersecurity &amp; Digital Forensics</div>
+    <h1>Building Skills in the <span>Security Lab,</span> Documenting Every Step.</h1>
+    <p>A 4th-year student portfolio of hands-on penetration testing, digital forensics, and security engineering — all performed in an isolated home lab using industry-standard tools and methodologies.</p>
+    <div class="hero-btns">
+      <a href="#exercises" class="btn btn-p"><i class="ti ti-folder-open"></i> View Exercises</a>
+      <a href="https://github.com" class="btn btn-o" target="_blank"><i class="ti ti-brand-github"></i> GitHub Profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-in">
+    <div class="stat"><span class="stat-v">4th</span><span class="stat-l">Year of Study</span></div>
+    <div class="stat"><span class="stat-v">8</span><span class="stat-l">Lab Tools Proficient</span></div>
+    <div class="stat"><span class="stat-v">5</span><span class="stat-l">VMs in Home Lab</span></div>
+    <div class="stat"><span class="stat-v">PTES</span><span class="stat-l">Methodology Followed</span></div>
+  </div>
+</div>
+
+<!-- EXERCISES -->
+<section class="sec" id="exercises">
+  <div class="sec-in">
+    <div class="sec-lbl">Class Assignments</div>
+    <h2>Lab Exercises & Writeups</h2>
+    <p class="sec-sub">Graded assignments performed in isolated lab environments. Each writeup documents tools used, methodology, findings, and key takeaways.</p>
+
+    <table class="ex-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Exercise</th>
+          <th>Topics Covered</th>
+          <th>Tools</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="font-family:'JetBrains Mono',monospace;color:var(--blue);">01</span></td>
+          <td><a href="exercises/mastery-exercise-1/README.md">Lab Setup &amp; Network Enumeration</a></td>
+          <td>SMB, NetBIOS, SNMP, Lab Configuration</td>
+          <td>Nmap, Enum4linux, Netcat, SNMPwalk</td>
+          <td>Nov 2025</td>
+          <td><span class="status-done">&#10003; Complete</span></td>
+        </tr>
+        <tr>
+          <td><span style="font-family:'JetBrains Mono',monospace;color:var(--blue);">02</span></td>
+          <td><em style="color:var(--text3);">Coming soon...</em></td>
+          <td>&mdash;</td>
+          <td>&mdash;</td>
+          <td>&mdash;</td>
+          <td><span class="status-wip">&#8987; Upcoming</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HOME LAB -->
+<section class="sec sec-dark" id="lab">
+  <div class="sec-in">
+    <div class="sec-lbl">Infrastructure</div>
+    <h2>Home Lab Environment</h2>
+    <p class="sec-sub">A fully functional security lab running on UTM (Apple Silicon M1) — used for all exercises and independent projects.</p>
+
+    <div class="lab-diagram">
+<span class="blue">UTM Virtualisation — M1 MacBook Air (8GB RAM)</span>
+<span class="blue">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="green">┌─ ATTACK MACHINE ──────────────────────────────────┐</span>
+│  Kali Linux             192.168.100.10              │
+│  Metasploit, Nmap, Burp Suite, Autopsy, Volatility │
+<span class="green">└───────────────────────────────────────────────────┘</span>
+<span class="yellow">┌─ TARGET MACHINES ─────────────────────────────────┐</span>
+│  Metasploitable 2        192.168.100.50             │
+│  Debian 11 (DVWA)        192.168.100.30             │
+│  Windows 11 (ARM)        192.168.100.40             │
+<span class="yellow">└───────────────────────────────────────────────────┘</span>
+<span class="blue">┌─ MONITORING ──────────────────────────────────────┐</span>
+│  Ubuntu + Wazuh SIEM     192.168.100.20             │
+│  All VMs forward logs → Wazuh → Security Dashboard │
+<span class="blue">└───────────────────────────────────────────────────┘</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="sec" id="tools">
+  <div class="sec-in">
+    <div class="sec-lbl">Technical Skills</div>
+    <h2>Tools &amp; Technologies</h2>
+    <p class="sec-sub">A growing toolkit built through hands-on lab work, class exercises, and independent research.</p>
+
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-sword"></i></div>
+        <h3>Offensive Security</h3>
+        <p>Tools for reconnaissance, scanning, exploitation, and post-exploitation in authorised environments.</p>
+        <div style="margin-top:14px;">
+          <span class="tool-pill">Nmap</span>
+          <span class="tool-pill">Metasploit</span>
+          <span class="tool-pill">Burp Suite</span>
+          <span class="tool-pill">Nikto</span>
+          <span class="tool-pill">Enum4linux</span>
+          <span class="tool-pill">Netcat</span>
+          <span class="tool-pill">SQLmap</span>
+          <span class="tool-pill">Hydra</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-shield"></i></div>
+        <h3>Defensive &amp; Forensics</h3>
+        <p>Blue team monitoring, incident response, and digital forensics investigation tools.</p>
+        <div style="margin-top:14px;">
+          <span class="tool-pill">Wazuh</span>
+          <span class="tool-pill">Wireshark</span>
+          <span class="tool-pill">Autopsy</span>
+          <span class="tool-pill">Volatility</span>
+          <span class="tool-pill">Zeek</span>
+          <span class="tool-pill">TheHive</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-code"></i></div>
+        <h3>Programming &amp; Scripting</h3>
+        <p>Scripting and automation for security tooling, report generation, and lab workflow.</p>
+        <div style="margin-top:14px;">
+          <span class="tool-pill">Python 3</span>
+          <span class="tool-pill">Bash</span>
+          <span class="tool-pill">PowerShell</span>
+          <span class="tool-pill">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec sec-dark" id="about">
+  <div class="sec-in">
+    <div class="grid g2" style="align-items:start;gap:48px;">
+      <div>
+        <div class="sec-lbl">About This Portfolio</div>
+        <h2>What You'll Find Here</h2>
+        <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:16px;">This portfolio documents my journey through a Cybersecurity and Digital Forensics degree — with an emphasis on doing, not just reading. Every exercise here was performed hands-on in a real lab environment, not simulated or theoretical.</p>
+        <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:24px;">As I complete more exercises, build more tools, and tackle more challenges, this portfolio will grow into a comprehensive record of practical security skills.</p>
+        <div style="background:rgba(59,130,246,.07);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 16px;">
+          <p style="font-size:13px;color:var(--text2);line-height:1.65;">⚠️ <strong>Ethical Notice:</strong> All activities documented here are performed exclusively on personally owned or intentionally vulnerable systems in isolated lab environments, in compliance with the Kenya Computer Misuse and Cybercrimes Act 2018.</p>
+        </div>
+      </div>
+      <div>
+        <div class="sec-lbl">Learning Roadmap</div>
+        <h2>What's Coming Next</h2>
+        <div class="timeline" style="margin-top:20px;">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-label">Complete ✓</div>
+            <h4>Lab Setup &amp; Enumeration</h4>
+            <p>VM configuration, network tools, SMB/SNMP enumeration</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--text3);"></div>
+            <div class="tl-label">Upcoming</div>
+            <h4>Exploitation Fundamentals</h4>
+            <p>Metasploit, manual exploitation, CVE research on Metasploitable</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="background:var(--text3);"></div>
+            <div class="tl-label">Upcoming</div>
+            <h4>Web Application Security</h4>
+            <p>OWASP Top 10, DVWA, Burp Suite, manual SQLi and XSS</p>
+          </div>
+          <div class="tl-item" style="margin-bottom:0;">
+            <div class="tl-dot" style="background:var(--text3);"></div>
+            <div class="tl-label">Final Year Project</div>
+            <h4>AI-Powered Vulnerability Scanner</h4>
+            <p>Automated scan → AI analysis → professional report generation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec">
+  <div class="sec-in">
+    <div class="cta-wrap">
+      <div>
+        <h3>Follow This Portfolio's Growth</h3>
+        <p>New exercises and projects added regularly as coursework progresses. Star the repository to stay updated.</p>
+      </div>
+      <a href="https://github.com" class="btn btn-p" target="_blank"><i class="ti ti-brand-github"></i> View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">
+    &copy; 2025 Cybersecurity &amp; Digital Forensics Portfolio &nbsp;&middot;&nbsp;
+    Built with purpose. Tested in the lab. Documented for the industry.
+  </div>
+</footer>
+
+</body>
+</html>
